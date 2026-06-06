@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Salary Management</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            padding:20px;
+        }
+
+        .container{
+            border:1px solid gray;
+            padding:20px;
+            width:400px;
+            border-radius:10px;
+        }
+
+        button{
+            padding:10px;
+            margin-top:15px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Employee Details</h2>
+
+    <!-- Button to display employee information -->
+    <button onclick="displayEmployee()">
+        Display Employee Details
+    </button>
+
+    <!-- Output area -->
+    <div id="output"></div>
+
+</div>
+
+<script>
+
+    // Employee Class
+    class Employee{
+
+        // Constructor initializes values
+        constructor(name, basicSalary, ...allowances){
+
+            this.name = name;
+
+            this.basicSalary = basicSalary;
+
+            // Rest operator stores multiple allowances
+            this.allowances = allowances;
+        }
+
+        // Arrow function for salary calculation
+        calculateSalary = () => {
+
+            let totalAllowance = 0;
+
+            // Loop through allowances
+            for(let amount of this.allowances){
+
+                totalAllowance += amount;
+            }
+
+            // Return total salary
+            return this.basicSalary + totalAllowance;
+        }
+
+    }
+
+    // Creating employee object
+    const emp = new Employee(
+
+        "Hamsika",
+        30000,
+        5000,   // HRA
+        3000,   // Travel Allowance
+        2000    // Medical Allowance
+
+    );
+
+    // Function to display details
+    function displayEmployee(){
+
+        // Object Destructuring
+        const {name, basicSalary, allowances} = emp;
+
+        // Calculating total salary
+        const totalSalary = emp.calculateSalary();
+
+        // Displaying details
+        document.getElementById("output").innerHTML = `
+
+            <h3>Employee Information</h3>
+
+            <p><b>Name:</b> ${name}</p>
+
+            <p><b>Basic Salary:</b> ₹${basicSalary}</p>
+
+            <p><b>Allowances:</b> ₹${allowances.join(", ₹")}</p>
+
+            <p><b>Total Salary:</b> ₹${totalSalary}</p>
+
+        `;
+    }
+
+</script>
+
+</body>
+</html>

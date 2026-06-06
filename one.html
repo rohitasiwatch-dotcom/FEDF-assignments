@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management System</title>
+
+    <style>
+
+        body{
+            font-family: Times New Roman;
+            margin: 20px;
+        }
+
+        button{
+            padding: 8px;
+            margin-right: 5px;
+            cursor: pointer;
+        }
+
+        #output{
+            margin-top: 30px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        #details{
+            margin-top: 20px;
+            font-size: 22px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Employee Management System Using Promises</h1>
+
+    <button onclick="getEmployees()">View Employees</button>
+
+    <button onclick="addEmployee()">Add Employee</button>
+
+    <button onclick="updateEmployee()">Update Employee</button>
+
+    <button onclick="deleteEmployee()">Delete Employee</button>
+
+    <div id="output"></div>
+
+    <div id="details"></div>
+
+    <script>
+
+        const api = "https://jsonplaceholder.typicode.com/users";
+
+        // GET Employees
+        function getEmployees() {
+
+            fetch(api)
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                document.getElementById("output").innerHTML =
+                    "Employee Details";
+
+                document.getElementById("details").innerHTML =
+                    "<p>Employee Name: Leanne Graham</p>" +
+                    "<p>Email: leanne@gmail.com</p>";
+
+            })
+
+            .catch(error => {
+
+                document.getElementById("output").innerHTML =
+                    "Error Loading Employees";
+
+            });
+
+        }
+
+        // ADD Employee
+        function addEmployee() {
+
+            fetch(api, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    name: "Hamsika",
+                    email: "hamsika@gmail.com"
+
+                })
+
+            })
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                document.getElementById("output").innerHTML =
+                    "Employee Added Successfully";
+
+                document.getElementById("details").innerHTML =
+                    "<p>Employee Name: Hamsika</p>" +
+                    "<p>Email: hamsika@gmail.com</p>";
+
+            })
+
+            .catch(error => {
+
+                document.getElementById("output").innerHTML =
+                    "Failed to Add Employee";
+
+            });
+
+        }
+
+        // UPDATE Employee
+        function updateEmployee() {
+
+            fetch(api + "/1", {
+
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    name: "Updated Hamsika"
+
+                })
+
+            })
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                document.getElementById("output").innerHTML =
+                    "Employee Updated Successfully";
+
+                document.getElementById("details").innerHTML =
+                    "<p>Updated Name: Updated Hamsika</p>";
+
+            })
+
+            .catch(error => {
+
+                document.getElementById("output").innerHTML =
+                    "Update Failed";
+
+            });
+
+        }
+
+        // DELETE Employee
+        function deleteEmployee() {
+
+            fetch(api + "/1", {
+
+                method: "DELETE"
+
+            })
+
+            .then(response => {
+
+                document.getElementById("output").innerHTML =
+                    "Employee Deleted Successfully";
+
+                document.getElementById("details").innerHTML =
+                    "<p>Employee record removed.</p>";
+
+            })
+
+            .catch(error => {
+
+                document.getElementById("output").innerHTML =
+                    "Deletion Failed";
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart using Closure</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            text-align:center;
+            margin-top:50px;
+        }
+
+        input{
+            padding:10px;
+            width:250px;
+        }
+
+        button{
+            padding:10px;
+            margin:10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h2>Shopping Cart System</h2>
+
+<!-- User input -->
+<input type="text" id="itemName"
+placeholder="Enter Item Name">
+
+<br>
+
+<button onclick="cart.addItem()">
+    Add Item
+</button>
+
+<button onclick="cart.removeItem()">
+    Remove Item
+</button>
+
+<button onclick="cart.displayCount()">
+    Display Cart Count
+</button>
+
+<h3 id="output"></h3>
+
+<script>
+
+    // Closure Function
+    function shoppingCart(){
+
+        // Private variable
+        let items = [];
+
+        return {
+
+            // Add item
+            addItem: function(){
+
+                let item =
+                document.getElementById("itemName").value;
+
+                items.push(item);
+
+                document.getElementById("output").innerHTML =
+
+                item + " added to cart<br>" +
+
+                "Total Items: " + items.length;
+            },
+
+            // Remove item
+            removeItem: function(){
+
+                // Remove last item
+                let removedItem = items.pop();
+
+                document.getElementById("output").innerHTML =
+
+                removedItem + " removed from cart<br>" +
+
+                "Total Items: " + items.length;
+            },
+
+            // Display count
+            displayCount: function(){
+
+                document.getElementById("output").innerHTML =
+
+                "Current Cart Count: " + items.length;
+            }
+
+        };
+    }
+
+    // Creating object
+    const cart = shoppingCart();
+
+</script>
+
+</body>
+</html>

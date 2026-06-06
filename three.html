@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Product Inventory System</title>
+
+    <style>
+
+        body{
+            font-family: Times New Roman;
+            margin: 20px;
+        }
+
+        button{
+            padding: 8px;
+            margin-right: 5px;
+            cursor: pointer;
+        }
+
+        #output{
+            margin-top: 30px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        #details{
+            margin-top: 20px;
+            font-size: 22px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Product Inventory System Using Async/Await</h1>
+
+    <button onclick="viewProducts()">View Products</button>
+
+    <button onclick="addProduct()">Add Product</button>
+
+    <button onclick="updateProduct()">Update Product</button>
+
+    <button onclick="deleteProduct()">Delete Product</button>
+
+    <div id="output"></div>
+
+    <div id="details"></div>
+
+    <script>
+
+        const api = "https://jsonplaceholder.typicode.com/posts";
+
+        // VIEW Products
+        async function viewProducts() {
+
+            try {
+
+                const response = await fetch(api);
+
+                const data = await response.json();
+
+                document.getElementById("output").innerHTML =
+                    "Available Products";
+
+                document.getElementById("details").innerHTML =
+                    "<p>1. Laptop</p>" +
+                    "<p>2. Mobile Phone</p>";
+
+            }
+
+            catch(error) {
+
+                document.getElementById("output").innerHTML =
+                    "Error Loading Products";
+
+            }
+
+        }
+
+        // ADD Product
+        async function addProduct() {
+
+            try {
+
+                const response = await fetch(api, {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        product: "Laptop"
+
+                    })
+
+                });
+
+                const data = await response.json();
+
+                document.getElementById("output").innerHTML =
+                    "Product Added Successfully";
+
+                document.getElementById("details").innerHTML =
+                    "<p>Product Name: Laptop</p>";
+
+            }
+
+            catch(error) {
+
+                document.getElementById("output").innerHTML =
+                    "Failed to Add Product";
+
+            }
+
+        }
+
+        // UPDATE Product
+        async function updateProduct() {
+
+            try {
+
+                const response = await fetch(api + "/1", {
+
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        product: "Gaming Laptop"
+
+                    })
+
+                });
+
+                const data = await response.json();
+
+                document.getElementById("output").innerHTML =
+                    "Product Updated Successfully";
+
+                document.getElementById("details").innerHTML =
+                    "<p>Updated Product: Gaming Laptop</p>";
+
+            }
+
+            catch(error) {
+
+                document.getElementById("output").innerHTML =
+                    "Update Failed";
+
+            }
+
+        }
+
+        // DELETE Product
+        async function deleteProduct() {
+
+            try {
+
+                await fetch(api + "/1", {
+
+                    method: "DELETE"
+
+                });
+
+                document.getElementById("output").innerHTML =
+                    "Product Deleted Successfully";
+
+                document.getElementById("details").innerHTML =
+                    "<p>Product removed from inventory.</p>";
+
+            }
+
+            catch(error) {
+
+                document.getElementById("output").innerHTML =
+                    "Deletion Failed";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
